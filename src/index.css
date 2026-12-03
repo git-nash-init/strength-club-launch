@@ -2,96 +2,218 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
+/* Design tokens. All colours are HSL triplets used through Tailwind (bg-background, text-primary, ...). */
 @layer base {
   :root {
-    --background: 34 14% 10%;
-    --foreground: 0 0% 98%;
+    /* Warm near-black surfaces */
+    --background: 34 14% 8%;
+    --foreground: 36 20% 95%;
 
-    --card: 34 14% 12%;
-    --card-foreground: 0 0% 98%;
+    --card: 34 12% 11%;
+    --card-foreground: 36 20% 95%;
 
-    --popover: 34 14% 12%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 34 12% 11%;
+    --popover-foreground: 36 20% 95%;
 
+    /* The club's amber. Text on it is dark: white on amber is too faint to read. */
     --primary: 35 100% 49%;
-    --primary-foreground: 0 0% 100%;
+    --primary-foreground: 34 30% 7%;
 
-    --secondary: 34 14% 15%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 34 12% 14%;
+    --secondary-foreground: 36 20% 95%;
 
-    --muted: 34 14% 15%;
-    --muted-foreground: 0 0% 65%;
+    --muted: 34 12% 14%;
+    --muted-foreground: 36 8% 68%;
 
-    --accent: 35 100% 49%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 34 12% 17%;
+    --accent-foreground: 36 20% 95%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 34 14% 20%;
-    --input: 34 14% 20%;
+    --border: 34 10% 20%;
+    --input: 34 10% 26%;
     --ring: 35 100% 49%;
-    
-    --sidebar-background: 34 14% 10%;
-    --sidebar-foreground: 0 0% 98%;
+
+    --radius: 0.125rem;
+
+    --sidebar-background: 34 14% 8%;
+    --sidebar-foreground: 36 20% 95%;
     --sidebar-primary: 35 100% 49%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 34 14% 15%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 34 14% 20%;
+    --sidebar-primary-foreground: 34 30% 7%;
+    --sidebar-accent: 34 12% 14%;
+    --sidebar-accent-foreground: 36 20% 95%;
+    --sidebar-border: 34 10% 20%;
     --sidebar-ring: 35 100% 49%;
   }
 
-  .dark {
-    --background: 34 14% 10%;
-    --foreground: 0 0% 98%;
-
-    --card: 34 14% 12%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 34 14% 12%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 35 100% 49%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 34 14% 15%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 34 14% 15%;
-    --muted-foreground: 0 0% 65%;
-
-    --accent: 35 100% 49%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 34 14% 20%;
-    --input: 34 14% 20%;
-    --ring: 35 100% 49%;
-    
-    --sidebar-background: 34 14% 10%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 35 100% 49%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 34 14% 15%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 34 14% 20%;
-    --sidebar-ring: 35 100% 49%;
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
   }
 
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold uppercase;
+    letter-spacing: 0.005em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Small label above a heading */
+  .eyebrow {
+    @apply flex items-center gap-3 text-[0.8125rem] font-medium uppercase text-primary;
+    letter-spacing: 0.22em;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-8 bg-primary;
+  }
+
+  .section {
+    @apply py-20 md:py-28 lg:py-36;
+  }
+
+  .heading-xl {
+    font-size: clamp(2.5rem, 6vw, 4.75rem);
+  }
+  .heading-lg {
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+  }
+
+  /* Buttons: used on links and buttons alike */
+  .btn {
+    @apply inline-flex min-h-[3rem] items-center justify-center gap-2.5 px-6 text-[0.9375rem] font-semibold uppercase;
+    letter-spacing: 0.08em;
+    border-radius: var(--radius);
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      transform 180ms ease;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn svg {
+    @apply h-4 w-4 shrink-0;
+    transition: transform 220ms ease;
+  }
+  .btn:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground;
+  }
+  .btn-primary:hover {
+    background-color: hsl(38 100% 56%);
+  }
+
+  .btn-outline {
+    @apply border border-foreground/30 bg-background/20 text-foreground backdrop-blur-sm;
+  }
+  .btn-outline:hover {
+    @apply border-foreground bg-foreground text-background;
+  }
+
+  /* Text link with an underline that draws in */
+  .link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition:
+      background-size 240ms ease,
+      color 180ms ease;
+  }
+  .link:hover,
+  .link:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .field {
+    @apply block w-full border border-input bg-background/60 px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70;
+    border-radius: var(--radius);
+    transition: border-color 160ms ease;
+  }
+  .field:hover {
+    @apply border-foreground/40;
+  }
+  .field:focus-visible {
+    @apply border-primary;
+    outline: 2px solid hsl(var(--primary) / 0.35);
+    outline-offset: 0;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-destructive;
+  }
+
+  /* Google Maps embed, toned down to sit on the dark page */
+  .map-frame {
+    border: 0;
+    filter: grayscale(1) invert(0.92) contrast(0.86) brightness(0.95);
+  }
+}
+
+@layer utilities {
+  /* Content fades up the first time it scrolls into view (see components/Reveal.tsx) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 700ms ease,
+      transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal-shown {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .btn,
+    .btn svg,
+    .link {
+      transition: none;
+    }
   }
 }
