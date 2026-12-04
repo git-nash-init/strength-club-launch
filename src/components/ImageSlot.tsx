@@ -33,6 +33,7 @@ export function ImageSlot({ slot, className, sizes = "(min-width: 1024px) 40vw, 
         loading="lazy"
         decoding="async"
         className="h-full w-full object-cover"
+        style={{ objectPosition: spec.position }}
       />
     );
   } else if (spec.fallback) {

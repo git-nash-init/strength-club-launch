@@ -34,7 +34,8 @@ const spaces: Space[] = [
     name: "Recovery room",
     note: "A quiet room for after the session.",
     photo: photos.recoveryRoom,
-    className: "lg:col-span-4 aspect-[4/3] lg:aspect-auto lg:h-[28rem]",
+    // A tall room: phones get a taller tile so the whole room is in the frame
+    className: "lg:col-span-4 aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-[28rem]",
     position: "50% 60%",
   },
   {

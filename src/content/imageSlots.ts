@@ -20,6 +20,8 @@ export interface ImageSlotSpec {
   fallback?: Photo;
   /** CSS object-position for the fallback crop */
   fallbackPosition?: string;
+  /** CSS object-position for the added image, where a screen size crops it */
+  position?: string;
 }
 
 export const imageSlots: ImageSlotSpec[] = [
@@ -29,6 +31,8 @@ export const imageSlots: ImageSlotSpec[] = [
     width: 1200,
     height: 1500,
     alt: "A member training on the gym floor",
+    // Tablets show this slot as a wide strip: keep the feet in the frame
+    position: "50% 64%",
     fallback: photos.strengthFloor,
     fallbackPosition: "70% 60%",
   },
@@ -38,6 +42,7 @@ export const imageSlots: ImageSlotSpec[] = [
     width: 1200,
     height: 1500,
     alt: "A trainer coaching a member one-to-one",
+    position: "50% 58%",
     fallback: photos.studio,
     fallbackPosition: "55% 50%",
   },
