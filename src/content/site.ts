@@ -10,8 +10,8 @@ export const site = {
   enquiryUrl: "https://crm.thestrengthclub.in/public-enquiry",
 
   phone: {
-    display: "83699 48666",
-    tel: "+918369948666",
+    display: "83699 48566",
+    tel: "+918369948566",
     // The gym's business WhatsApp. Every WhatsApp button on the site uses it.
     whatsapp: "918369948566", // country code + number, digits only
   },
