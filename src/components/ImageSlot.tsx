@@ -1,6 +1,6 @@
 import { ImageOff } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { generatedImage, getSlot, showSlotGuides } from "@/content/imageSlots";
+import { generatedImage, getSlot } from "@/content/imageSlots";
 
 interface ImageSlotProps {
   slot: string;
@@ -62,11 +62,6 @@ export function ImageSlot({ slot, className, sizes = "(min-width: 1024px) 40vw, 
   return (
     <div className={cn("relative overflow-hidden bg-secondary", className)} data-image-slot={spec.file}>
       {content}
-      {showSlotGuides && !generated && (
-        <span className="pointer-events-none absolute left-2 top-2 bg-background/80 px-2 py-1 font-mono text-[10px] text-foreground">
-          slot: {spec.file} · {spec.width}×{spec.height}
-        </span>
-      )}
     </div>
   );
 }

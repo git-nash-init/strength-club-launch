@@ -4,9 +4,9 @@ The site already uses the four real pictures of the gym. Seven more places on
 the page are **image slots**: each one shows a real gym picture (or stays
 hidden) until a file with the right name is added.
 
-To see every slot on the page, with its file name and size printed on it, run
-`npm run dev`, or open the live site with `?slots` on the end of the address
-(`https://thestrengthclub.in/?slots`).
+The table below lists every slot with its file name and size. To see the
+empty trainer cards on the page, run `npm run dev`, or open the live site with
+`?slots` on the end of the address (`https://thestrengthclub.in/?slots`).
 
 ## How to add an image
 

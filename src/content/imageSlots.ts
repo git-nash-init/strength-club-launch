@@ -83,9 +83,8 @@ export const generatedImage = (id: string): string | undefined => {
   return slot ? generated[slot.file] : undefined;
 };
 
-// Slot guides (labels on unfilled slots, and the coach placeholders) are shown
-// while developing, and on any page opened with ?slots added to the address,
-// for example https://thestrengthclub.in/?slots
+// The coach placeholders are shown while developing, and on any page opened
+// with ?slots added to the address, for example https://thestrengthclub.in/?slots
 export const showSlotGuides =
   import.meta.env.DEV ||
   (typeof window !== "undefined" && new URLSearchParams(window.location.search).has("slots"));
