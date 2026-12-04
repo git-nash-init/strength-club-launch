@@ -10,7 +10,6 @@ import recovery640 from "@/assets/gym/recovery-room-640.webp";
 import logo96 from "@/assets/gym/logo-96.webp";
 import logo192 from "@/assets/gym/logo-192.webp";
 import logo384 from "@/assets/gym/logo-384.webp";
-import logo512 from "@/assets/gym/logo-512.webp";
 
 export interface Photo {
   src: string;
@@ -53,4 +52,4 @@ export const photos = {
   recoveryRoom: photo(recovery1080, recovery640, 1080, 1054, "Private recovery room with a treatment table"),
 } as const;
 
-export const logo = { small: logo96, medium: logo192, large: logo384, xlarge: logo512 };
+export const logo = { small: logo96, medium: logo192, large: logo384 };
