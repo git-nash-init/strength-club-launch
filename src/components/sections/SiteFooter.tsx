@@ -7,18 +7,20 @@ export function SiteFooter() {
       <div className="container py-14 md:py-20">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <div className="flex items-center gap-4">
+            <a href="#top" className="group inline-flex items-center gap-5" aria-label={`${site.name}, back to top`}>
               <img
-                src={logo.small}
-                srcSet={`${logo.small} 1x, ${logo.medium} 2x`}
+                src={logo.medium}
+                srcSet={`${logo.medium} 1x, ${logo.large} 2x`}
                 alt=""
-                width={56}
-                height={56}
+                width={112}
+                height={112}
                 loading="lazy"
-                className="h-14 w-14"
+                className="h-24 w-24 shrink-0 md:h-28 md:w-28"
               />
-              <p className="font-display text-3xl font-semibold uppercase leading-none">The Strength Club</p>
-            </div>
+              <span className="font-display text-3xl font-semibold uppercase leading-none transition-colors duration-200 group-hover:text-primary group-focus-visible:text-primary motion-reduce:transition-none">
+                The Strength Club
+              </span>
+            </a>
             <p className="mt-5 max-w-sm text-muted-foreground">
               {site.address.line1}, {site.address.line2}, {site.address.line3}.
             </p>
@@ -72,13 +74,10 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 border-t border-border pt-6 text-sm text-muted-foreground">
           <p>
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
-          <a href="https://crm.thestrengthclub.in" className="link pb-0.5 hover:text-foreground">
-            Staff login
-          </a>
         </div>
       </div>
     </footer>

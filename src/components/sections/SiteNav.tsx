@@ -31,16 +31,16 @@ export function SiteNav() {
       </a>
 
       <div className="container flex h-16 items-center justify-between gap-6 md:h-20">
-        <a href="#top" className="flex items-center gap-3" aria-label={`${site.name}, back to top`}>
+        <a href="#top" className="group flex items-center gap-3" aria-label={`${site.name}, back to top`}>
           <img
-            src={logo.small}
-            srcSet={`${logo.small} 1x, ${logo.medium} 2x`}
+            src={logo.medium}
+            srcSet={`${logo.medium} 1x, ${logo.large} 2x`}
             alt=""
-            width={44}
-            height={44}
-            className="h-10 w-10 md:h-11 md:w-11"
+            width={60}
+            height={60}
+            className="h-[3.25rem] w-[3.25rem] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] md:h-[3.75rem] md:w-[3.75rem]"
           />
-          <span className="font-display text-xl font-semibold uppercase leading-none tracking-wide md:text-2xl">
+          <span className="font-display text-xl font-semibold uppercase leading-none tracking-wide transition-colors duration-200 group-hover:text-primary group-focus-visible:text-primary motion-reduce:transition-none md:text-2xl">
             The Strength Club
           </span>
         </a>

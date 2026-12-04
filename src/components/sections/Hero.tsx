@@ -1,5 +1,5 @@
 import { ArrowRight, Phone } from "lucide-react";
-import { photos } from "@/content/images";
+import { logo, photos } from "@/content/images";
 import { site } from "@/content/site";
 
 export function Hero() {
@@ -39,25 +39,41 @@ export function Hero() {
         }}
       />
 
-      <div className="container pb-10 pt-[46svh] md:pb-14 md:pt-40">
-        <p className="eyebrow [text-shadow:0_1px_12px_hsl(var(--background))]">{site.hero.eyebrow}</p>
-        <h1
-          className="mt-5 max-w-[14ch] font-bold [text-shadow:0_2px_28px_hsl(var(--background)/0.55)]"
-          style={{ fontSize: "clamp(3.25rem, 10.5vw, 8.75rem)", lineHeight: 0.86 }}
-        >
-          {site.hero.headline}
-        </h1>
-        <p className="mt-6 max-w-xl text-lg text-foreground/85 md:text-xl">{site.hero.body}</p>
+      <div className="container pb-10 pt-[38svh] md:pb-14 md:pt-40">
+        {/* The club badge: above the text on phones, beside it on wider screens */}
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10">
+          <img
+            src={logo.large}
+            srcSet={`${logo.medium} 192w, ${logo.large} 384w, ${logo.xlarge} 512w`}
+            sizes="(min-width: 1024px) 15rem, (min-width: 768px) 11rem, 6rem"
+            alt={`${site.name} logo`}
+            width={240}
+            height={240}
+            decoding="async"
+            className="h-24 w-24 shrink-0 drop-shadow-[0_6px_28px_rgba(0,0,0,0.6)] md:order-last md:h-44 md:w-44 lg:h-60 lg:w-60"
+          />
 
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <a href={site.enquiryUrl} className="btn btn-primary">
-            Book a visit
-            <ArrowRight className="btn-arrow" aria-hidden="true" />
-          </a>
-          <a href={`tel:${site.phone.tel}`} className="btn btn-outline">
-            <Phone aria-hidden="true" />
-            Call {site.phone.display}
-          </a>
+          <div>
+            <p className="eyebrow [text-shadow:0_1px_12px_hsl(var(--background))]">{site.hero.eyebrow}</p>
+            <h1
+              className="mt-5 max-w-[14ch] font-bold [text-shadow:0_2px_28px_hsl(var(--background)/0.55)]"
+              style={{ fontSize: "clamp(3.25rem, 10.5vw, 8.75rem)", lineHeight: 0.86 }}
+            >
+              {site.hero.headline}
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-foreground/85 md:text-xl">{site.hero.body}</p>
+
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a href={site.enquiryUrl} className="btn btn-primary">
+                Book a visit
+                <ArrowRight className="btn-arrow" aria-hidden="true" />
+              </a>
+              <a href={`tel:${site.phone.tel}`} className="btn btn-outline">
+                <Phone aria-hidden="true" />
+                Call {site.phone.display}
+              </a>
+            </div>
+          </div>
         </div>
 
         <dl className="mt-12 grid gap-x-10 gap-y-5 border-t border-foreground/15 pt-6 text-[0.9375rem] sm:grid-cols-3 md:mt-16">

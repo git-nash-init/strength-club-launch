@@ -34,7 +34,7 @@ side = max(right - left, bottom - top)
 cx, cy = (left + right) // 2, (top + bottom) // 2
 logo = logo.crop((cx - side // 2, cy - side // 2, cx - side // 2 + side, cy - side // 2 + side))
 
-for size in (96, 192):
+for size in (96, 192, 384, 512):
     logo.resize((size, size), Image.LANCZOS).save(OUT / f"logo-{size}.webp", "WEBP", quality=92, method=6)
 logo.resize((48, 48), Image.LANCZOS).save(PUBLIC / "favicon.png", optimize=True)
 logo.resize((48, 48), Image.LANCZOS).save(PUBLIC / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
