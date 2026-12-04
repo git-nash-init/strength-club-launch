@@ -12,7 +12,8 @@ export const site = {
   phone: {
     display: "83699 48666",
     tel: "+918369948666",
-    whatsapp: "918369948666", // country code + number, digits only
+    // The gym's business WhatsApp. Every WhatsApp button on the site uses it.
+    whatsapp: "918369948566", // country code + number, digits only
   },
   email: "support@thestrengthclub.in",
 
@@ -97,15 +98,18 @@ export const site = {
     ],
   },
 
+  // Names are from the CRM trainer list. The photos in src/assets/generated/
+  // (trainer-1, -2, -3) are generated portraits: replace each file with the
+  // real person's photo, same file name, when you have one.
   // Trainers appear on the live site once a trainer has a real name or a photo
   // has been added for their slot. Leave `name` empty until you have the real one.
   trainers: {
     heading: "The coaching team",
     intro: "The people on the floor with you.",
     people: [
-      { slot: "trainer-1", name: "", role: "" },
-      { slot: "trainer-2", name: "", role: "" },
-      { slot: "trainer-3", name: "", role: "" },
+      { slot: "trainer-1", name: "Rishi Sharma", role: "" },
+      { slot: "trainer-2", name: "Mahek Shaikh", role: "" },
+      { slot: "trainer-3", name: "Zaid Shaikh", role: "" },
     ],
   },
 
